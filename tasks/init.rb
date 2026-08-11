@@ -7,43 +7,40 @@ require 'socket'
 result = {}
 
 def test_connection(host, port)
-    s = TCPSocket.new(host, port)
-    s.close
-    return true
+  s = TCPSocket.new(host, port)
+  s.close
+  true
 end
 
-
 begin
-    params = JSON.load(STDIN.read)
+  params = JSON.load(STDIN.read)
 
-    server = params['server']
-    port = params['port']
+  server = params['server']
+  port = params['port']
 
-    server_test = test_connection(server, port)
+  server_test = test_connection(server, port)
 
-    result['result'] = {
-        "connected": server_test,
-        "details": {
-            "server": server,
-            "port": port
-        }
-    }
+  result['result'] = {
+    "connected": server_test,
+      "details": {
+        "server": server,
+          "port": port
+      }
+  }
 rescue Errno::EADDRNOTAVAIL => e
-    result[:_error] = { msg: "Unable to reach #{server} over port #{port}",
-        kind: "Uncaught",
-        details: { 
-            class: e.class.to_s,
-            msg: e.message
-        }
-    }
+  result[:_error] = { msg: "Unable to reach #{server} over port #{port}",
+      kind: 'Uncaught',
+      details: {
+        class: e.class.to_s,
+          msg: e.message
+      } }
 rescue => e
-    puts e.inspect
-    result[:_error] = { msg: e.message,
-        kind: "Uncaught",
-        details: { 
-            class: e.class.to_s,
-        }
-    }
+  puts e.inspect
+  result[:_error] = { msg: e.message,
+      kind: 'Uncaught',
+      details: {
+        class: e.class.to_s,
+      } }
 end
 
 puts result.to_json
