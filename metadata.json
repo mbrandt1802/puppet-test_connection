@@ -1,7 +1,7 @@
 {
   "name": "ffalor-test_connection",
-  "version": "0.1.0",
-  "author": "ffalor",
+  "version": "0.1.1",
+  "author": "sky",
   "summary": "Puppet task to test connectivity over a specific port",
   "license": "Apache-2.0",
   "source": "https://github.com/ffalor/ffalor-test_connection",
@@ -58,7 +58,7 @@
   "requirements": [
     {
       "name": "puppet",
-      "version_requirement": ">= 6.21.0 < 8.0.0"
+      "version_requirement": ">= 6.21.0 < 9.0.0"
     }
   ],
   "tags": [
